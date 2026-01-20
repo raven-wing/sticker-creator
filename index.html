@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker Creator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sticker Creator</h1>
+            <p>Import a PNG with transparency to generate a print-ready sticker</p>
+        </header>
+
+        <main>
+            <div class="workspace">
+                <div class="preview-section">
+                    <h2>Print Preview</h2>
+                    <div class="canvas-wrapper">
+                        <canvas id="preview-canvas"></canvas>
+                        <div id="drop-zone" class="drop-zone">
+                            <p>Drag & drop PNG here<br>or click to select</p>
+                            <input type="file" id="file-input" accept="image/png" hidden>
+                        </div>
+                    </div>
+                    <p class="preview-hint" id="preview-hint"></p>
+                </div>
+
+                <div class="controls-section">
+                    <h2>Settings</h2>
+
+                    <div class="control-group">
+                        <label for="target-width">Sticker Width (mm)</label>
+                        <input type="number" id="target-width" min="10" max="500" value="50" step="5">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="border-width">Border Width (mm)</label>
+                        <input type="range" id="border-width" min="0" max="10" value="2" step="0.5">
+                        <span id="border-width-value">2</span>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="border-color">Border Color</label>
+                        <input type="color" id="border-color" value="#ffffff">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="bleed">Bleed Area (mm)</label>
+                        <input type="range" id="bleed" min="0" max="5" value="3" step="0.5">
+                        <span id="bleed-value">3</span>
+                    </div>
+
+                    <div class="control-group checkbox-group">
+                        <label for="cut-marks">
+                            <input type="checkbox" id="cut-marks" checked>
+                            Show Cut Marks
+                        </label>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="output-dpi">Output DPI</label>
+                        <select id="output-dpi">
+                            <option value="150">150 DPI (Draft)</option>
+                            <option value="300" selected>300 DPI (Print)</option>
+                            <option value="600">600 DPI (High Quality)</option>
+                        </select>
+                    </div>
+
+                    <div class="actions">
+                        <button id="export-pdf" class="btn primary" disabled>Export PDF</button>
+                        <button id="reset" class="btn secondary">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Sticker Creator - Free tool for preparing print-ready stickers</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
